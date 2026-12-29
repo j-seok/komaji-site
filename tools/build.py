@@ -23,8 +23,8 @@ mail=V.get('메일','')
 if not mail: sys.exit('values.txt 에 메일이 없다')
 ONREQ='ご請求があれば、遅滞なく電子メールで開示します。'
 name=html.escape(V.get('판매자이름','')) or None
-addr=html.escape(V.get('주소','')) or ONREQ
-tel=html.escape(V.get('전화','')) or ONREQ
+addr=html.escape(V.get('주소','')) or '\0DROP\0'
+tel=html.escape(V.get('전화','')) or '\0DROP\0'
 mail=html.escape(mail)
 PARTY=name or '「コマジ 日本編」の'+('提供者' if FREE else '販売者')
 NAMECELL=name or ONREQ
