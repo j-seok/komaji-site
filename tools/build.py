@@ -75,6 +75,9 @@ for k in PAGES:
     m=re.findall(r'【要記入：([^】]*)】',t)
     left+=len(m)
     for x in m: print(k,'남은 빈칸:',x)
+    # 쪽 사이 고리는 .html 없이 건다(깃허브 페이지가 확장자 없는 주소도 같은 쪽으로 보여 준다). 바깥 주소는 안 건드린다.
+    t=re.sub(r'href="index\.html"','href="./"',t)
+    t=re.sub(r'href="([a-z]+)\.html"',r'href="\1"',t)
     open(os.path.join(OUT,k+'.html'),'w',encoding='utf-8').write(t)
 if FREE:
     p=os.path.join(OUT,'tokushoho.html')
