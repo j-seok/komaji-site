@@ -37,7 +37,7 @@ def fill(t):
         if k.startswith('電話番号'): return tel
         if k.startswith('お問い合わせ用メール'): return mail
         if k.startswith('制定日'): return opt('--date') or m.group(0)
-        if k.startswith('公開年'): return opt('--year') or m.group(0)
+        if k.startswith('公開年'): return opt('--year','2027')  # 출시 해(오너 결정 2027-01-01)
         if k.startswith('必要な空き容量'): return opt('--size') or m.group(0)
         if k.startswith('App Storeに登録する商品名'): return 'つづき（第5話〜第12話）'
         if k.startswith('国名'): return opt('--countries') or m.group(0)
