@@ -76,7 +76,7 @@ for k in PAGES:
     left+=len(m)
     for x in m: print(k,'남은 빈칸:',x)
     # 맨 아래 저작권 줄은 랩 이름으로 적는다(오너 결정 2027-01-01). 제공자 칸과 첫 문장의 이름은 그대로다.
-    t=re.sub(r'(<p class="copy">© [^ <]+ )[^<]*(</p>)',r'\1Aiueo Labs\2',t)
+    t=re.sub(r'(<p class="copy">© [^ <]+ )[^<]*(</p>)',r'\1AIUEO Labs\2',t)
     # 쪽 사이 고리는 .html 없이 건다(깃허브 페이지가 확장자 없는 주소도 같은 쪽으로 보여 준다). 바깥 주소는 안 건드린다.
     t=re.sub(r'href="index\.html"','href="./"',t)
     t=re.sub(r'href="([a-z]+)\.html"',r'href="\1"',t)
